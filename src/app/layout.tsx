@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Tran Tien Dat | Data Science & AI Engineer Portfolio",
-  description: "Personal Portfolio of Tran Tien Dat - Connecting Data Engineering Pipelines to Production LangGraph AI Agents. Built with Next.js, ASCII Art & Python FastAPI on Vercel.",
-  keywords: ["Tran Tien Dat", "AI Engineer", "Data Engineer", "LangGraph", "PyTorch", "Databricks", "Dagster", "HCMUS", "ASCII Art Portfolio"],
-  authors: [{ name: "Tran Tien Dat" }],
+  title: "Terminal Portfolio",
+  description: "Terminal based interactive portfolio",
+  keywords: ["Terminal Portfolio", "CLI"],
 };
 
 export default function RootLayout({
@@ -16,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="dark">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -25,10 +22,8 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="bg-cyber-bg text-gray-100 min-h-screen flex flex-col bg-grid-pattern selection:bg-cyan-500/30 selection:text-cyan-300">
-        <Navbar />
-        <main className="flex-1 w-full">{children}</main>
-        <Footer />
+      <body className="bg-terminal-bg text-terminal-green crt font-mono h-screen w-screen overflow-hidden selection:bg-terminal-green/30 selection:text-terminal-bg">
+        <main className="h-full w-full">{children}</main>
       </body>
     </html>
   );
