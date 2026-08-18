@@ -15,7 +15,7 @@ export function Output({ items }: { items: OutputItem[] }) {
           {item.type === 'input' && (
             <div className="flex items-center text-terminal-green">
               <span className="text-terminal-amber font-bold mr-2">
-                ~(:, &gt; mr.worm:{item.path}$
+                ~🦖 &gt; mr.dino:{item.path}$
               </span>
               <span>{item.content}</span>
             </div>

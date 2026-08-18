@@ -1,0 +1,8 @@
+Fake News Detection with Transformer Variants
+Course Project — Natural Language Processing
+Stack: PyTorch, HuggingFace, LoRA, BERT, XLM-RoBERTa
+
+• Text classification across ~79,000 English news articles to detect misinformation.
+• Fine-tuned BERT and XLM-RoBERTa with custom classification heads in PyTorch.
+• Benchmarked full fine-tuning against parameter-efficient LoRA adapters.
+• Achieved 93% F1-score with XLM-RoBERTa (best overall) and 92% with BERT; LoRA cut training time by ~2-3x.

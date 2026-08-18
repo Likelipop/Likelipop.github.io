@@ -43,7 +43,7 @@ export function CommandLine({ currentPath, onCommand, inputRef }: CommandLinePro
   return (
     <div className="flex items-center font-mono text-sm sm:text-base">
       <span className="text-terminal-amber font-bold mr-2 whitespace-nowrap">
-        ~(:, &gt; mr.worm:{currentPath}$
+        ~🦖 &gt; mr.dino:{currentPath}$
       </span>
       <div className="relative flex-1 flex items-center">
         <input

@@ -1,0 +1,8 @@
+ReadQues — AI Agent-Powered News Platform
+Live Demo: https://www.readques.app
+Stack: LangGraph, Django, ChromaDB, MongoDB, BM25, Docker, DigitalOcean
+
+• Developed an AI-powered platform that empowers users to advance reading comprehension while reading news.
+• Built an automated ETL pipeline with hybrid search (BM25 + ChromaDB vector search).
+• Designed LangGraph multi-agent workflows for document summarization, phrase simplification, and quiz generation.
+• Deployed to production using Docker, Gunicorn, and Nginx on DigitalOcean.

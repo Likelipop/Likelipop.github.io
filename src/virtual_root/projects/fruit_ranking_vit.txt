@@ -1,0 +1,7 @@
+Fruit Ranking based on Visual Permutation
+Computer Vision & MLOps Project
+Stack: Python, PyTorch, Vision Transformer (ViT), OpenCV, Quantization
+
+• Re-implemented DeepPermNet architecture with a Vision Transformer (ViT) backbone.
+• Improved representation learning and model performance on visual permutation ranking.
+• Applied post-training quantization to reduce model footprint and accelerate edge inference.

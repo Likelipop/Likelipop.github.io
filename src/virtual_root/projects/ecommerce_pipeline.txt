@@ -1,0 +1,6 @@
+Brazilian E-Commerce Analytics Pipeline
+Database Systems & Data Foundations
+Stack: PostgreSQL, SQL, Python, Olist Dataset
+
+• Constructed a relational data pipeline over the Olist Brazilian E-Commerce dataset.
+• Developed optimized SQL workflows for data integration and downstream analytics.

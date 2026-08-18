@@ -7,10 +7,17 @@ import { WindowSplitter } from './WindowSplitter';
 import { parseCommand } from '@/lib/os/commandParser';
 import SnakeGame from '@/components/Games/Snake';
 import { MotiveApp } from '@/components/Apps/Motive';
-import { MrWorm } from './MrWorm';
-import { ExternalLink, Github, Linkedin, Mail, Play, Sparkles } from 'lucide-react';
+import { BlogApp } from '@/components/Apps/BlogApp';
+import { MrDino } from './MrDino';
+import { BookOpen, ExternalLink, Github, Linkedin, Mail, Play, Sparkles } from 'lucide-react';
 
-export function Terminal() {
+import { FileNode, getNodeAtPath } from '@/lib/os/fileSystem';
+
+interface TerminalProps {
+  initialVFS?: FileNode;
+}
+
+export function Terminal({ initialVFS }: TerminalProps) {
   const [cwd, setCwd] = useState<string[]>([]);
   const [history, setHistory] = useState<OutputItem[]>([]);
   const [activeSplit, setActiveSplit] = useState<{ id: string, title: string } | null>(null);
@@ -48,7 +55,7 @@ export function Terminal() {
 
     setHistory(prev => [...prev, inputItem]);
 
-    const result = parseCommand(trimmed, cwd);
+    const result = parseCommand(trimmed, cwd, initialVFS);
 
     if (result.clear) {
       setHistory([]);
@@ -59,10 +66,13 @@ export function Terminal() {
       let title = result.openSplit;
       if (title === 'motive') {
         title = 'Motive OS // Projects & Vision';
+      } else if (title === 'blog') {
+        title = 'Blog // Stories & Reflections';
       } else if (title.startsWith('blog:')) {
-        title = 'Blog Reader';
+        const artName = title.replace('blog:', '');
+        title = `Blog // ${artName}`;
       } else if (title === 'snake') {
-        title = 'Snake Game';
+        title = 'Snake Arcade Game';
       }
       
       setActiveSplit({ id: result.openSplit, title });
@@ -94,23 +104,13 @@ export function Terminal() {
       return <SnakeGame />;
     }
 
+    if (activeSplit.id === 'blog') {
+      return <BlogApp vfs={initialVFS} />;
+    }
+
     if (activeSplit.id.startsWith('blog:')) {
       const fileName = activeSplit.id.replace('blog:', '');
-      return (
-        <div className="p-4 border-2 border-terminal-dimGreen rounded-md bg-[#080808] h-full shadow-lg">
-          <div className="border-b border-terminal-dimGreen pb-2 mb-4">
-            <h2 className="text-xl font-bold text-terminal-green uppercase">Blog: {fileName}</h2>
-            <div className="text-xs text-terminal-dimGreen">Author: Dat Tran | Mode: Read-Only</div>
-          </div>
-          <div className="text-terminal-green/90 leading-relaxed font-mono whitespace-pre-wrap">
-            # Welcome to my Blog
-            {'\n\n'}
-            This is the first entry in my terminal-based blog.
-            {'\n\n'}
-            Stay tuned for more updates as I log my Data Science & AI Engineering journey here.
-          </div>
-        </div>
-      );
+      return <BlogApp vfs={initialVFS} initialArticle={fileName} />;
     }
 
     return <div className="text-terminal-green">Loading app...</div>;
@@ -192,7 +192,7 @@ export function Terminal() {
           </a>
         </div>
 
-        {/* Quick Launch Buttons for Recruiters */}
+        {/* Quick Launch Buttons for Recruiters & Guests */}
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-2 border-t border-terminal-green/20 text-[11px]">
           <span className="text-emerald-400 font-bold">[ QUICK LAUNCH ]:</span>
           
@@ -202,6 +202,14 @@ export function Terminal() {
           >
             <Sparkles className="w-3 h-3" />
             motive (CV & Projects)
+          </button>
+
+          <button
+            onClick={() => handleCommand('blog')}
+            className="px-2.5 py-0.5 bg-black text-terminal-amber border border-terminal-amber/60 hover:bg-terminal-amber hover:text-black font-bold transition-colors flex items-center gap-1"
+          >
+            <BookOpen className="w-3 h-3" />
+            blog
           </button>
 
           <button
@@ -240,7 +248,7 @@ export function Terminal() {
   const mainTerminalContent = (
     <div className="flex flex-col min-h-full pb-10" onClick={handleTerminalClick}>
       {systemHeader}
-      <MrWorm />
+      <MrDino />
       <Output items={history} />
       <CommandLine 
         currentPath={getCwdString()} 

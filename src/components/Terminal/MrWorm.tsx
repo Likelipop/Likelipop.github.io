@@ -54,3 +54,5 @@ export function MrWorm() {
     </div>
   );
 }
+
+export default MrWorm;

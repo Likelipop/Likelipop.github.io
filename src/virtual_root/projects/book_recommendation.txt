@@ -1,0 +1,7 @@
+Book Recommendation System & Pipeline
+Data Engineering & ML Pipelines
+Stack: Databricks Serverless, Dagster, Streamlit, Docker, ETL Pipelines
+
+• Engineered scalable ETL pipelines and automated asset sensors using Databricks Serverless & Dagster.
+• Structured clean feature and metadata pipelines to feed recommendation algorithms.
+• Deployed the recommendation engine as a Dockerized Streamlit app for real-time inference.

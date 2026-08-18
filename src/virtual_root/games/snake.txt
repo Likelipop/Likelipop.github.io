@@ -1,0 +1,8 @@
+Snake Arcade OS Game
+====================
+Classic retro arcade snake game with high-score tracking and WASD / Arrow controls.
+
+To start playing, run:
+  $ play snake
+or:
+  $ play --name snake

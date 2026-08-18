@@ -1,4 +1,4 @@
-import { fileSystem, getNodeAtPath, resolvePath, FileNode } from './fileSystem';
+import { getNodeAtPath, resolvePath, FileNode } from './fileSystem';
 
 export interface CommandResult {
   output?: string;
@@ -6,7 +6,7 @@ export interface CommandResult {
   openSplit?: string; // App ID to open in a split screen
 }
 
-export function parseCommand(commandStr: string, cwd: string[]): CommandResult {
+export function parseCommand(commandStr: string, cwd: string[], rootFS?: FileNode): CommandResult {
   const parts = commandStr.trim().split(/\s+/);
   if (parts.length === 0 || parts[0] === '') return {};
 
@@ -17,7 +17,8 @@ export function parseCommand(commandStr: string, cwd: string[]): CommandResult {
     case 'help':
       return {
         output: `Available commands:
-  motive    - Open Motive OS: Projects, Mission & Passion
+  motive    - Open Motive OS: Projects, Mission & Vision
+  blog      - Open Blog Reader & Personal Reflections
   about     - Show brief introduction
   contact   - Show contact channels & links
   play      - Play games (e.g. play --name snake)
@@ -33,10 +34,10 @@ export function parseCommand(commandStr: string, cwd: string[]): CommandResult {
 
     case 'ls': {
       const targetPathStr = args[0] || '.';
-      const targetPath = resolvePath(cwd, targetPathStr);
+      const targetPath = resolvePath(cwd, targetPathStr, rootFS);
       if (!targetPath) return { output: `ls: cannot access '${targetPathStr}': No such file or directory` };
 
-      const node = getNodeAtPath(targetPath);
+      const node = getNodeAtPath(targetPath, rootFS);
       if (!node) return { output: `ls: cannot access '${targetPathStr}': No such file or directory` };
 
       if (node.type === 'file' || node.type === 'executable') {
@@ -58,10 +59,10 @@ export function parseCommand(commandStr: string, cwd: string[]): CommandResult {
       const targetPathStr = args[0];
       if (!targetPathStr) return { output: '' }; // Do nothing or go home if we wanted
 
-      const targetPath = resolvePath(cwd, targetPathStr);
+      const targetPath = resolvePath(cwd, targetPathStr, rootFS);
       if (!targetPath) return { output: `cd: ${targetPathStr}: No such file or directory` };
 
-      const node = getNodeAtPath(targetPath);
+      const node = getNodeAtPath(targetPath, rootFS);
       if (node?.type !== 'dir') return { output: `cd: ${targetPathStr}: Not a directory` };
 
       return { output: `CWD_CHANGE:${JSON.stringify(targetPath)}` }; // Special marker to be handled by the UI
@@ -71,10 +72,10 @@ export function parseCommand(commandStr: string, cwd: string[]): CommandResult {
       if (args.length === 0) return { output: `cat: missing operand` };
       
       const targetPathStr = args[0];
-      const targetPath = resolvePath(cwd, targetPathStr);
+      const targetPath = resolvePath(cwd, targetPathStr, rootFS);
       if (!targetPath) return { output: `cat: ${targetPathStr}: No such file or directory` };
 
-      const node = getNodeAtPath(targetPath);
+      const node = getNodeAtPath(targetPath, rootFS);
       if (node?.type === 'dir') return { output: `cat: ${targetPathStr}: Is a directory` };
       if (node?.type === 'executable') return { output: `cat: ${targetPathStr}: Cannot view executable` };
       
@@ -92,9 +93,9 @@ export function parseCommand(commandStr: string, cwd: string[]): CommandResult {
 
     case 'contact':
     case 'about': {
-      const targetPath = resolvePath([], `about/${command === 'contact' ? 'contact.txt' : 'intro.txt'}`);
+      const targetPath = resolvePath([], `about/${command === 'contact' ? 'contact.txt' : 'intro.txt'}`, rootFS);
       if (targetPath) {
-         const node = getNodeAtPath(targetPath);
+         const node = getNodeAtPath(targetPath, rootFS);
          return { output: node?.content || '' };
       }
       return { output: 'Error reading file.' };
@@ -122,10 +123,29 @@ export function parseCommand(commandStr: string, cwd: string[]): CommandResult {
       return { output: `play: game '${gameName}' not found.` };
     }
 
+    case 'blog': {
+      const blogName = args[0];
+      if (blogName) {
+        return {
+          output: `Opening blog article: ${blogName}...`,
+          openSplit: `blog:${blogName}`
+        };
+      }
+      return {
+        output: 'Launching Blog Reader App...',
+        openSplit: 'blog'
+      };
+    }
+
     case 'read': {
       // Similar to play but for blogs
       const blogName = args[0];
-      if (!blogName) return { output: 'read: missing blog name. Example: read welcome.md' };
+      if (!blogName) {
+        return {
+          output: 'Launching Blog Reader App...',
+          openSplit: 'blog'
+        };
+      }
       
       return {
          output: `Opening ${blogName}...`,

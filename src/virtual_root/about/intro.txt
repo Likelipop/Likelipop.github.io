@@ -1,0 +1,8 @@
+Tran Tien Dat
+Data Science undergraduate @ University of Science, VNU-HCM (GPA: 3.51/4.0)
+
+Core focus: AI / LLM Agents (LangGraph), Model Fine-tuning (PyTorch, LoRA, ViT),
+and constructing reliable Data Pipelines (Databricks, Dagster, ChromaDB) that power real-time AI solutions.
+
+Type 'motive' to launch the interactive Projects & Vision App.
+Type 'help' to see all available commands.

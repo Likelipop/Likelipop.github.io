@@ -1,0 +1,8 @@
+Motive OS Application
+=====================
+Interactive application showcasing projects, career vision, and direct contact.
+
+To launch Motive OS, run:
+  $ motive
+or:
+  $ portfolio
