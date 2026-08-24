@@ -9,6 +9,8 @@ import SnakeGame from '@/components/Games/Snake';
 import { MotiveApp } from '@/components/Apps/Motive';
 import { BlogApp } from '@/components/Apps/BlogApp';
 import { MrDino } from './MrDino';
+import { PrincessWidget } from './PrincessWidget';
+import { EchoesOfBloomGame } from '@/components/EchoesOfBloom/EchoesOfBloomGame';
 import { BookOpen, ExternalLink, Github, Linkedin, Mail, Play, Sparkles } from 'lucide-react';
 
 import { FileNode, getNodeAtPath } from '@/lib/os/fileSystem';
@@ -39,7 +41,7 @@ export function Terminal({ initialVFS }: TerminalProps) {
     return '~' + (cwd.length > 0 ? '/' + cwd.join('/') : '');
   };
 
-  const handleCommand = (cmdStr: string) => {
+  const handleCommand = async (cmdStr: string) => {
     const trimmed = cmdStr.trim();
     if (!trimmed) {
       setHistory(prev => [...prev, { id: Date.now().toString(), type: 'input', content: '', path: getCwdString() }]);
@@ -62,17 +64,60 @@ export function Terminal({ initialVFS }: TerminalProps) {
       return;
     }
 
+    // Server-side asynchronous vault authentication
+    if (result.vaultAuthKey) {
+      try {
+        const res = await fetch('/api/vault/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ key: result.vaultAuthKey })
+        });
+        const data = await res.json();
+        if (data.success && data.token) {
+          const successOut: OutputItem = {
+            id: Date.now().toString() + '-out',
+            type: 'output',
+            content: `🔓 <span class="text-terminal-green font-bold">[VAULT ACCESS GRANTED]</span> Master identity verified. Session token established.\n🚀 Opening Blog Authoring &amp; Vault Studio...`
+          };
+          setHistory(prev => [...prev, successOut]);
+          setActiveSplit({
+            id: `blog:vault:${encodeURIComponent(data.token)}`,
+            title: '🔐 Blog Vault // Authoring Studio'
+          });
+        } else {
+          const failOut: OutputItem = {
+            id: Date.now().toString() + '-out',
+            type: 'output',
+            content: `❌ <span class="text-rose-400 font-bold">[VAULT ACCESS DENIED]</span> Master passphrase verification failed. Access denied.`
+          };
+          setHistory(prev => [...prev, failOut]);
+        }
+      } catch (err: any) {
+        const errOut: OutputItem = {
+          id: Date.now().toString() + '-out',
+          type: 'output',
+          content: `❌ <span class="text-rose-400 font-bold">[AUTH ERROR]</span> Server connection error: ${err.message}`
+        };
+        setHistory(prev => [...prev, errOut]);
+      }
+      return;
+    }
+
     if (result.openSplit) {
       let title = result.openSplit;
       if (title === 'motive') {
         title = 'Motive OS // Projects & Vision';
       } else if (title === 'blog') {
         title = 'Blog // Stories & Reflections';
+      } else if (title.startsWith('blog:vault')) {
+        title = '🔐 Blog Vault // Authoring Studio';
       } else if (title.startsWith('blog:')) {
         const artName = title.replace('blog:', '');
         title = `Blog // ${artName}`;
       } else if (title === 'snake') {
         title = 'Snake Arcade Game';
+      } else if (title === 'bloom' || title === 'echoes-of-bloom') {
+        title = 'Echoes of Bloom // Void Forest';
       }
       
       setActiveSplit({ id: result.openSplit, title });
@@ -102,6 +147,16 @@ export function Terminal({ initialVFS }: TerminalProps) {
 
     if (activeSplit.id === 'snake') {
       return <SnakeGame />;
+    }
+
+    if (activeSplit.id === 'bloom' || activeSplit.id === 'echoes-of-bloom') {
+      return <EchoesOfBloomGame inSplitView={true} />;
+    }
+
+    if (activeSplit.id.startsWith('blog:vault')) {
+      const parts = activeSplit.id.split(':');
+      const secretKey = parts[2] ? decodeURIComponent(parts[2]) : '';
+      return <BlogApp vfs={initialVFS} initialVaultUnlocked={true} initialVaultKey={secretKey} />;
     }
 
     if (activeSplit.id === 'blog') {
@@ -221,6 +276,14 @@ export function Terminal({ initialVFS }: TerminalProps) {
           </button>
 
           <button
+            onClick={() => handleCommand('play bloom')}
+            className="px-2.5 py-0.5 bg-black text-purple-400 border border-purple-500/50 hover:bg-purple-500 hover:text-black font-bold transition-colors flex items-center gap-1"
+          >
+            <Sparkles className="w-2.5 h-2.5" />
+            play bloom
+          </button>
+
+          <button
             onClick={() => handleCommand('about')}
             className="px-2 py-0.5 bg-black text-terminal-green border border-terminal-green/50 hover:border-terminal-amber hover:text-terminal-amber transition-colors"
           >
@@ -248,7 +311,13 @@ export function Terminal({ initialVFS }: TerminalProps) {
   const mainTerminalContent = (
     <div className="flex flex-col min-h-full pb-10" onClick={handleTerminalClick}>
       {systemHeader}
-      <MrDino />
+      {/* Interactive Companions Hub (Mr. Dino & Princess Bloom) - Centered Container */}
+      <div className="flex justify-center w-full my-2 px-2">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full max-w-5xl mx-auto items-stretch justify-items-center">
+          <MrDino />
+          <PrincessWidget onPlay={() => handleCommand('play bloom')} />
+        </div>
+      </div>
       <Output items={history} />
       <CommandLine 
         currentPath={getCwdString()} 

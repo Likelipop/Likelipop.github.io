@@ -10,9 +10,17 @@ export interface Project {
   bulletPoints: string[];
 }
 
+export type SkillTier = 'proficient' | 'competent' | 'foundational' | 'certification';
+
+export interface SkillItem {
+  name: string;
+  tier: SkillTier;
+  note?: string;
+}
+
 export interface SkillGroup {
   title: string;
-  items: string[];
+  items: (string | SkillItem)[];
 }
 
 export type TabType = 'overview' | 'projects' | 'education' | 'skills' | 'contact';

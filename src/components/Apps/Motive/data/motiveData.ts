@@ -51,11 +51,11 @@ export const PROJECTS: Project[] = [
     tagline: 'End-to-end data pipeline feeding a real-time ML recommendation engine',
     category: 'Data Engineering for ML',
     status: 'COMPLETED PIPELINE',
-    description: 'Engineered scalable ETL data pipelines and automated asset sensors using Databricks Serverless and Dagster, deploying the recommendation engine as a Dockerized Streamlit app for real-time inference.',
-    stack: ['Databricks Serverless', 'Dagster', 'Python', 'Streamlit', 'Docker', 'ETL Pipelines'],
+    description: 'Engineered scalable ETL data pipelines and automated asset sensors using Databricks and Dagster, deploying the recommendation engine as a Dockerized Streamlit app for real-time inference.',
+    stack: ['Databricks', 'Dagster', 'Python', 'Streamlit', 'Docker', 'ETL/ELT'],
     githubUrl: 'https://github.com/Likelipop',
     bulletPoints: [
-      'Engineered scalable ETL pipelines and automated asset sensors using Databricks Serverless and Dagster to ensure reliable data workflows.',
+      'Engineered scalable ETL pipelines and automated asset sensors using Databricks and Dagster to ensure reliable data workflows.',
       'Constructed clean feature feeds and metadata pipelines required by the recommendation engine.',
       'Deployed the recommendation engine as a Dockerized Streamlit application, enabling real-time inference and streamlined delivery.'
     ]
@@ -78,22 +78,62 @@ export const PROJECTS: Project[] = [
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     title: 'Programming Languages',
-    items: ['Python', 'C++', 'SQL (PostgreSQL)', 'Bash', 'R', 'Java']
+    items: [
+      { name: 'Python', tier: 'proficient' },
+      { name: 'C++', tier: 'proficient' },
+      { name: 'SQL (PostgreSQL)', tier: 'proficient' },
+      { name: 'Bash', tier: 'competent' },
+      { name: 'PHP', tier: 'competent' },
+      { name: 'Java', tier: 'competent' },
+      { name: 'R', tier: 'competent' }
+    ]
   },
   {
     title: 'AI, LLM & Machine Learning',
-    items: ['LangGraph', 'LangChain', 'Prompt Engineering', 'PyTorch', 'HuggingFace', 'Vision Transformers (ViT)', 'LoRA (PEFT)', 'Azure AI Foundry', 'TensorFlow']
+    items: [
+      { name: 'Prompt Engineering', tier: 'proficient' },
+      { name: 'LangChain', tier: 'competent' },
+      { name: 'PyTorch', tier: 'competent' },
+      { name: 'LangGraph', tier: 'foundational' },
+      { name: 'HuggingFace', tier: 'foundational' },
+      { name: 'scikit-learn', tier: 'foundational' },
+      { name: 'LoRA (PEFT)', tier: 'foundational' },
+      { name: 'Azure AI Foundry', tier: 'foundational' },
+      { name: 'TensorFlow', tier: 'foundational' }
+    ]
   },
   {
     title: 'Data Infrastructure (Supporting AI/ML)',
-    items: ['Databricks Serverless', 'Dagster', 'PySpark', 'ETL/ELT Pipelines', 'ChromaDB', 'MongoDB', 'PostgreSQL', 'Minio', 'Metabase']
+    items: [
+      { name: 'PostgreSQL', tier: 'proficient' },
+      { name: 'MongoDB', tier: 'proficient' },
+      { name: 'Pandas', tier: 'proficient' },
+      { name: 'Dagster', tier: 'proficient' },
+      { name: 'Databricks', tier: 'competent' },
+      { name: 'PySpark', tier: 'foundational' },
+      { name: 'ETL/ELT', tier: 'foundational' },
+      { name: 'ChromaDB', tier: 'foundational' },
+      { name: 'Minio', tier: 'foundational' },
+      { name: 'Metabase', tier: 'foundational' }
+    ]
   },
   {
     title: 'Backend, MLOps & Tools',
-    items: ['Django', 'FastAPI', 'Docker', 'Streamlit', 'Post-Training Quantization', 'Git/GitHub', 'Linux/Ubuntu']
+    items: [
+      { name: 'Docker', tier: 'proficient' },
+      { name: 'Git/GitHub', tier: 'competent' },
+      { name: 'Streamlit', tier: 'competent' },
+      { name: 'Django', tier: 'competent' },
+      { name: 'Linux/Ubuntu', tier: 'competent' },
+      { name: 'FastAPI', tier: 'foundational' },
+      { name: 'Post-Training Quantization', tier: 'foundational' }
+    ]
   },
   {
     title: 'Languages & Certification',
-    items: ['English (IELTS Academic: 6.5)', 'Vietnamese (Native)']
+    items: [
+      { name: 'English (IELTS Academic: 6.5)', tier: 'certification' },
+      { name: 'Vietnamese (Native)', tier: 'certification' }
+    ]
   }
 ];

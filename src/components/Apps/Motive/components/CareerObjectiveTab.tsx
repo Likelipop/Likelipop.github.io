@@ -29,10 +29,10 @@ export function CareerObjectiveTab() {
           <div className="border border-terminal-green/20 p-3 bg-black/40 space-y-1">
             <div className="text-terminal-amber font-bold flex items-center gap-1.5">
               <Eye className="w-4 h-4 text-terminal-green" />
-              02. Model Tuning & CV
+              02. Model Tuning & Classical ML
             </div>
             <p className="text-[11px] text-gray-300 leading-normal">
-              Fine-tuning NLP transformers with LoRA (PyTorch/HuggingFace), Vision Transformers (ViT), and model quantization.
+              Fine-tuning NLP transformers with LoRA (PyTorch/HuggingFace), classical ML with scikit-learn, and model quantization.
             </p>
           </div>
 
@@ -42,7 +42,7 @@ export function CareerObjectiveTab() {
               03. Data Pipelines for AI
             </div>
             <p className="text-[11px] text-gray-300 leading-normal">
-              Constructing reliable ETL pipelines with Databricks Serverless, Dagster, and SQL databases to feed real-time AI/ML engines.
+              Constructing reliable ETL/ELT pipelines with Databricks, Dagster, and SQL databases to feed real-time AI/ML engines.
             </p>
           </div>
         </div>

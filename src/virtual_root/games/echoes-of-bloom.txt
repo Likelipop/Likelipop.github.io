@@ -1,0 +1,12 @@
+Echoes of Bloom (Void Forest) - AI RPG
+======================================
+Interactive 2D Pixel RPG powered by real-time semantic sentiment NLP.
+Guide the waking princess to escape the corrupted void forest by cultivating
+celestial trees powered by positive words.
+
+To start playing, run:
+  $ bloom
+or:
+  $ play bloom
+or:
+  $ play --name bloom

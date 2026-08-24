@@ -22,7 +22,7 @@ export function MrDino() {
   const isBlinking = frame === 2 && !isHappy;
 
   return (
-    <div className="text-terminal-amber font-mono text-xs sm:text-sm my-3 select-none flex flex-col md:flex-row items-center justify-center gap-4 w-full px-2">
+    <div className="text-terminal-amber font-mono text-xs sm:text-sm select-none flex flex-col sm:flex-row items-center justify-center gap-3 w-full h-full">
       {/* Pixel Art Dino SVG Container */}
       <div 
         onClick={triggerHappy}
@@ -140,7 +140,7 @@ export function MrDino() {
       </div>
 
       {/* Retro Dialogue Box */}
-      <div className="relative border border-terminal-amber/60 bg-black/60 rounded-md p-3 max-w-xl text-left shadow-[0_0_12px_rgba(255,176,0,0.1)]">
+      <div className="relative border border-terminal-amber/60 bg-black/60 rounded-md p-3 w-full h-full flex flex-col justify-between text-left shadow-[0_0_12px_rgba(255,176,0,0.1)]">
         <div className="text-terminal-amber font-bold text-xs sm:text-sm mb-1 flex items-center gap-2">
           <span>*bows politely* Welcome to Đạt&apos;s house, esteemed guest!</span>
         </div>

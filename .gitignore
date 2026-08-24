@@ -36,3 +36,15 @@ next-env.d.ts
 # Raw video scratch files in root
 18139705-uhd_3840_2160_24fps.mp4
 12354535_1920_1080_30fps.mp4
+
+# Private / Draft Blog Posts & Vault Storage
+src/virtual_root/blog/vault_*
+src/virtual_root/blog/draft_*
+src/virtual_root/blog/private_*
+src/virtual_root/blog/*.draft.md
+src/virtual_root/blog/.drafts/
+
+# Scratch & Temporary generator files
+scratch/
+
+

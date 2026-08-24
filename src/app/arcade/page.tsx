@@ -13,7 +13,20 @@ export default function ArcadePage() {
       accent: "text-emerald-400",
       border: "border-emerald-500/40",
       href: "/arcade/snake",
+      disabled: false,
       icon: Gamepad2,
+    },
+    {
+      id: "echoes-of-bloom",
+      title: "Echoes of Bloom",
+      description: "Traverse an expansive 300-tile world with a 1,000 HP mindful vitality pool. Sow sacred flora with randomized seeds, watch affirmations float as ethereal whispers, survive hazards, and trigger the Grand Daylight Victory Transformation.",
+      status: "PLAYABLE NOW",
+      color: "from-emerald-500 via-teal-600 to-purple-600",
+      accent: "text-emerald-300",
+      border: "border-purple-500/40",
+      href: "/arcade/echoes-of-bloom",
+      disabled: false,
+      icon: Sparkles,
     },
     {
       id: "python-quiz",
@@ -60,7 +73,7 @@ export default function ArcadePage() {
       </div>
 
       {/* Games Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono">
         {games.map((game) => {
           const Icon = game.icon;
           return (
@@ -104,7 +117,7 @@ export default function ArcadePage() {
               ) : (
                 <Link
                   href={game.href}
-                  className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-xs font-bold shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform text-center"
+                  className={`w-full py-3 rounded-xl bg-gradient-to-r ${game.color} text-white text-xs font-bold shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform text-center`}
                 >
                   <Play className="w-4 h-4 fill-white" />
                   <span>PLAY NOW</span>

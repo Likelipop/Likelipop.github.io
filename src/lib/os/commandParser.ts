@@ -4,12 +4,36 @@ export interface CommandResult {
   output?: string;
   clear?: boolean;
   openSplit?: string; // App ID to open in a split screen
+  vaultAuthKey?: string; // Secret key for backend server validation
 }
 
 export function parseCommand(commandStr: string, cwd: string[], rootFS?: FileNode): CommandResult {
-  const parts = commandStr.trim().split(/\s+/);
-  if (parts.length === 0 || parts[0] === '') return {};
+  const trimmed = commandStr.trim();
+  if (!trimmed) return {};
 
+  // =========================================================================
+  // SECRET COMMAND: "enter vault, i am your <secret_key>"
+  // =========================================================================
+  const vaultMatch = trimmed.match(/^enter\s+vault\s*,\s*i\s+am\s+your\s+(.+)$/i)
+    || trimmed.match(/^enter\s+vault\s+i\s+am\s+your\s+(.+)$/i)
+    || trimmed.match(/^vault\s+(?:auth|key|login)\s+(.+)$/i);
+
+  if (vaultMatch) {
+    const rawKey = vaultMatch[1].trim();
+    return {
+      vaultAuthKey: rawKey
+    };
+  }
+
+  const normalizedLower = trimmed.toLowerCase();
+  if (normalizedLower === 'vault' || normalizedLower === 'enter vault') {
+    return {
+      output: `🔐 <span class="text-terminal-amber font-bold">[VAULT SECURITY GATEWAY]</span>\nPassphrase required to unlock authoring studio.\n<span class="text-gray-400">Usage:</span> <code class="text-terminal-green font-bold">enter vault, i am your &lt;secret_key&gt;</code>`,
+      openSplit: 'blog:vault'
+    };
+  }
+
+  const parts = trimmed.split(/\s+/);
   const command = parts[0].toLowerCase();
   const args = parts.slice(1);
 
@@ -21,12 +45,14 @@ export function parseCommand(commandStr: string, cwd: string[], rootFS?: FileNod
   blog      - Open Blog Reader & Personal Reflections
   about     - Show brief introduction
   contact   - Show contact channels & links
-  play      - Play games (e.g. play --name snake)
+  play      - Play games (e.g. play bloom, play snake)
+  bloom     - Launch Echoes of Bloom (Void Forest AI RPG)
   read      - Read blog entries (e.g. read welcome.md)
   ls        - List directory contents
   cd <dir>  - Change directory
   cat <file>- Read a text file
-  clear     - Clear the terminal screen`
+  clear     - Clear the terminal screen
+  vault     - Blog Vault & Authoring Studio (enter vault, i am your <key>)`
       };
 
     case 'clear':
@@ -101,6 +127,14 @@ export function parseCommand(commandStr: string, cwd: string[], rootFS?: FileNod
       return { output: 'Error reading file.' };
     }
 
+    case 'bloom':
+    case 'echoes-of-bloom': {
+      return {
+        output: 'Launching Echoes of Bloom (Void Forest)...',
+        openSplit: 'bloom'
+      };
+    }
+
     case 'play': {
       // Very basic argument parsing
       const nameIndex = args.indexOf('--name');
@@ -111,12 +145,21 @@ export function parseCommand(commandStr: string, cwd: string[], rootFS?: FileNod
          gameName = args[0];
       }
 
-      if (!gameName) return { output: 'play: missing game name. Example: play --name snake' };
+      if (!gameName) return { output: 'play: missing game name. Example: play bloom or play snake' };
 
-      if (gameName.toLowerCase() === 'snake') {
+      const lowerName = gameName.toLowerCase();
+
+      if (lowerName === 'snake') {
         return { 
           output: 'Starting Snake...',
           openSplit: 'snake'
+        };
+      }
+
+      if (lowerName === 'bloom' || lowerName === 'echoes-of-bloom') {
+        return {
+          output: 'Launching Echoes of Bloom (Void Forest)...',
+          openSplit: 'bloom'
         };
       }
 
