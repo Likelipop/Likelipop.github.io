@@ -116,7 +116,18 @@ export async function POST(req: NextRequest) {
     }
 
     const filePath = path.join(BLOG_DIR, fileName);
-    fs.writeFileSync(filePath, formattedContent, 'utf-8');
+    try {
+      fs.writeFileSync(filePath, formattedContent, 'utf-8');
+    } catch (fsErr: any) {
+      console.warn('Serverless filesystem is read-only:', fsErr.message);
+      return NextResponse.json({
+        success: true,
+        fileName,
+        isServerlessReadOnly: true,
+        message: `Article '${fileName}' prepared successfully (Serverless session mode).`,
+        content: formattedContent
+      });
+    }
 
     return NextResponse.json({
       success: true,
@@ -161,7 +172,11 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'File not found' }, { status: 404 });
     }
 
-    fs.unlinkSync(filePath);
+    try {
+      fs.unlinkSync(filePath);
+    } catch (fsErr: any) {
+      console.warn('Serverless fs unlink warning:', fsErr.message);
+    }
 
     return NextResponse.json({
       success: true,

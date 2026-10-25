@@ -963,6 +963,178 @@ class GameAudioEngine {
   }
 
   /**
+   * Prince Davi Holy Sword Slash: Crisp metallic blade whoosh + shimmering holy slice chime
+   */
+  public playPrinceSlash() {
+    if (this.muted) return;
+    const ctx = this.initCtx();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+
+      // 1. Crisp sword whoosh (bandpass noise sweep)
+      const bufferSize = Math.floor(ctx.sampleRate * 0.2);
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * 0.6;
+      }
+      const whiteNoise = ctx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+
+      const slashFilter = ctx.createBiquadFilter();
+      slashFilter.type = 'bandpass';
+      slashFilter.frequency.setValueAtTime(3200, now);
+      slashFilter.frequency.exponentialRampToValueAtTime(450, now + 0.16);
+      slashFilter.Q.setValueAtTime(4.2, now);
+
+      const slashGain = ctx.createGain();
+      slashGain.gain.setValueAtTime(0.14, now);
+      slashGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+
+      whiteNoise.connect(slashFilter);
+      slashFilter.connect(slashGain);
+      slashGain.connect(ctx.destination);
+
+      whiteNoise.start(now);
+      whiteNoise.stop(now + 0.2);
+
+      // 2. High steel ring & holy chime
+      const ringNotes = [1760.00, 2637.02, 3520.00]; // A6, E7, A7
+      ringNotes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.02);
+        gain.gain.setValueAtTime(0.08, now + idx * 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.02 + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.02);
+        osc.stop(now + idx * 0.02 + 0.25);
+      });
+    } catch {
+      // Ignore
+    }
+  }
+
+  /**
+   * Prince Davi Kiss of Devotion: Tender romantic harp arpeggio + warm golden heart resonance
+   */
+  public playPrinceKiss() {
+    if (this.muted) return;
+    const ctx = this.initCtx();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+
+      // 1. Warm romantic chord (F Major / C Major lush pad)
+      const padNotes = [349.23, 440.00, 523.25, 659.25]; // F4, A4, C5, E5
+      padNotes.forEach((freq) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.05, now + 0.15);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.2);
+      });
+
+      // 2. Romantic ascending celestial harp arpeggio
+      const harpNotes = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98]; // C5, E5, G5, C6, E6, G6
+      harpNotes.forEach((freq, idx) => {
+        const t = now + idx * 0.08;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.09, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.55);
+      });
+
+      // 3. Heart pulse chime
+      const heartOsc = ctx.createOscillator();
+      const heartGain = ctx.createGain();
+      heartOsc.type = 'sine';
+      heartOsc.frequency.setValueAtTime(880, now + 0.2);
+      heartOsc.frequency.exponentialRampToValueAtTime(1760, now + 0.5);
+      heartGain.gain.setValueAtTime(0.06, now + 0.2);
+      heartGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+      heartOsc.connect(heartGain);
+      heartGain.connect(ctx.destination);
+      heartOsc.start(now + 0.2);
+      heartOsc.stop(now + 0.9);
+    } catch {
+      // Ignore
+    }
+  }
+
+  /**
+   * Prince Davi Tragic Sacrifice: Deeply emotional celestial departure arpeggio + fading starlight chime
+   */
+  public playPrinceSacrifice() {
+    if (this.muted) return;
+    const ctx = this.initCtx();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+
+      // 1. Somber yet glorious ascending progression (A Minor -> C Major -> E Minor)
+      const chords = [
+        [220.00, 261.63, 329.63, 440.00], // A Minor
+        [261.63, 329.63, 392.00, 523.25], // C Major
+        [329.63, 392.00, 493.88, 659.25], // E Minor
+        [523.25, 659.25, 783.99, 1046.50]  // C Major High (Ascension)
+      ];
+
+      chords.forEach((chord, step) => {
+        const stepTime = now + step * 0.35;
+        chord.forEach((freq) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, stepTime);
+          gain.gain.setValueAtTime(0.07, stepTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, stepTime + 1.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(stepTime);
+          osc.stop(stepTime + 1.2);
+        });
+      });
+
+      // 2. High starlight crystal bells drifting into eternity
+      const starNotes = [1046.50, 1318.51, 1567.98, 2093.00, 2637.02];
+      starNotes.forEach((freq, idx) => {
+        const t = now + 0.8 + idx * 0.18;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.08, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 1.0);
+      });
+    } catch {
+      // Ignore
+    }
+  }
+
+  /**
    * Start Ambient Procedural Forest BGM
    */
   public startBGM() {
@@ -1010,6 +1182,224 @@ class GameAudioEngine {
     }, 450);
   }
 
+  /**
+   * Giant Waterfall Roar: Deep continuous resonant water plunge + sparkling spray mist
+   */
+  public playWaterfallRoar() {
+    if (this.muted) return;
+    const ctx = this.initCtx();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      // 1. Heavy water plunge rumble (lowpass noise)
+      const bufferSize = Math.floor(ctx.sampleRate * 0.45);
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * 0.7;
+      }
+      const whiteNoise = ctx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(320, now);
+      filter.frequency.linearRampToValueAtTime(450, now + 0.2);
+      filter.frequency.linearRampToValueAtTime(280, now + 0.45);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.12, now + 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+      whiteNoise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      whiteNoise.start(now);
+      whiteNoise.stop(now + 0.45);
+
+      // 2. Shimmering high water spray chimes
+      [523.25, 783.99, 1046.50].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const sGain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.05);
+        sGain.gain.setValueAtTime(0.03, now + idx * 0.05);
+        sGain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.05 + 0.2);
+        osc.connect(sGain);
+        sGain.connect(ctx.destination);
+        osc.start(now + idx * 0.05);
+        osc.stop(now + idx * 0.05 + 0.2);
+      });
+    } catch {
+      // Ignore
+    }
+  }
+
+  /**
+   * Sơn Đoòng Cave Water Droplet Reverb: Crystal pure water drip with decaying echoes
+   */
+  public playCaveDripReverb() {
+    if (this.muted) return;
+    const ctx = this.initCtx();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      const dripFreqs = [1760.00, 1318.51, 1046.50]; // Primary drip and echoes
+
+      dripFreqs.forEach((freq, idx) => {
+        const t = now + idx * 0.14;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq + 400, t);
+        osc.frequency.exponentialRampToValueAtTime(freq, t + 0.04);
+
+        const amp = 0.09 / (idx + 1);
+        gain.gain.setValueAtTime(amp, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.25);
+      });
+    } catch {
+      // Ignore
+    }
+  }
+
+  /**
+   * Raging River Rapids: Churning whitewater swoosh with bubbly rapid pops
+   */
+  public playRagingRiverAudio() {
+    if (this.muted) return;
+    const ctx = this.initCtx();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      const bufferSize = Math.floor(ctx.sampleRate * 0.35);
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * 0.65;
+      }
+      const whiteNoise = ctx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(650, now);
+      filter.frequency.linearRampToValueAtTime(1400, now + 0.15);
+      filter.frequency.linearRampToValueAtTime(500, now + 0.35);
+      filter.Q.setValueAtTime(3.2, now);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.13, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+
+      whiteNoise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      whiteNoise.start(now);
+      whiteNoise.stop(now + 0.35);
+    } catch {
+      // Ignore
+    }
+  }
+
+  /**
+   * Blizzard Mountain Wind: Eerie whistling winter wind gusts
+   */
+  public playBlizzardWind() {
+    if (this.muted) return;
+    const ctx = this.initCtx();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      // Whistling sinusoidal wind howl
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.linearRampToValueAtTime(680, now + 0.3);
+      osc.frequency.linearRampToValueAtTime(290, now + 0.7);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.08, now + 0.25);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.75);
+    } catch {
+      // Ignore
+    }
+  }
+
+  /**
+   * Ancient Hearth Fire Warmth: Crackling wood fire snaps & warm hum
+   */
+  public playFireWarmth() {
+    if (this.muted) return;
+    const ctx = this.initCtx();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      // Warm chord
+      [196.00, 246.94, 293.66, 392.00].forEach((freq) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      });
+    } catch {
+      // Ignore
+    }
+  }
+
+  /**
+   * Crystal Shield Ward: Pure resonant harmonic chime ping
+   */
+  public playCrystalShield() {
+    if (this.muted) return;
+    const ctx = this.initCtx();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+      [1318.51, 1760.00, 2637.02].forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.03);
+        gain.gain.setValueAtTime(0.08, now + idx * 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.03 + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + idx * 0.03);
+        osc.stop(now + idx * 0.03 + 0.35);
+      });
+    } catch {
+      // Ignore
+    }
+  }
+
   public stopBGM() {
     this.isBgmPlaying = false;
     if (this.bgmInterval) {
@@ -1039,4 +1429,15 @@ export const playGiantTransform = () => gameAudio.playGiantTransform();
 export const playSwampSlosh = () => gameAudio.playSwampSlosh();
 export const playVineGrab = () => gameAudio.playVineGrab();
 export const playBatSwoosh = () => gameAudio.playBatSwoosh();
+export const playPrinceSlash = () => gameAudio.playPrinceSlash();
+export const playPrinceKiss = () => gameAudio.playPrinceKiss();
+export const playPrinceSacrifice = () => gameAudio.playPrinceSacrifice();
+export const playWaterfallRoar = () => gameAudio.playWaterfallRoar();
+export const playCaveDripReverb = () => gameAudio.playCaveDripReverb();
+export const playRagingRiverAudio = () => gameAudio.playRagingRiverAudio();
+export const playBlizzardWind = () => gameAudio.playBlizzardWind();
+export const playFireWarmth = () => gameAudio.playFireWarmth();
+export const playCrystalShield = () => gameAudio.playCrystalShield();
+
+
 

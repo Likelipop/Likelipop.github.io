@@ -12,7 +12,11 @@
   ],
   "routes": [
     {
-      "src": "/api/(.*)",
+      "src": "/api/snake/(.*)",
+      "dest": "api/index.py"
+    },
+    {
+      "src": "/api/health",
       "dest": "api/index.py"
     }
   ]
