@@ -1,8 +1,11 @@
 Motive OS Application
 =====================
-Interactive application showcasing projects, career vision, and direct contact.
+Personal introduction and career direction: aspiring Machine Learning Engineer.
 
 To launch Motive OS, run:
   $ motive
 or:
   $ portfolio
+
+To view engineering projects, run:
+  $ projects

@@ -61,7 +61,7 @@ export const PROFILE_DATA: ProfileData = {
   name: "Tran Tien Dat",
   title: "AI Engineer & Data Scientist",
   tagline: "Bridging Scalable Data Pipelines with Cutting-Edge AI & LangGraph Agents",
-  bio: "Hi there! I'm Dat, a Data Science & Computational Mathematics student at VNU-HCMUS (GPA 3.5/4.0). My passion lies in understanding data from its core mathematical roots, engineering reliable data pipelines, and building intelligent AI agents to solve real-world problems.",
+  bio: "Hi there! I'm Dat, a Data Science & Computational Mathematics student at VNU-HCMUS (GPA 8.13/10). My passion lies in understanding data from its core mathematical roots, engineering reliable data pipelines, and building intelligent AI agents to solve real-world problems.",
   location: "Ho Chi Minh City, Vietnam",
   phone: "(+84) 343 959 856",
   email: "verylikelipop@gmail.com",
@@ -73,7 +73,7 @@ export const PROFILE_DATA: ProfileData = {
       institution: "University of Science, VNU-HCM",
       degree: "Bachelor of Data Science and Computational Mathematics",
       period: "2022 – Present",
-      gpa: "3.5 / 4.0",
+      gpa: "8.13 / 10",
       coursework: [
         "Natural Language Processing",
         "Statistical Analysis",
@@ -121,7 +121,6 @@ export const PROFILE_DATA: ProfileData = {
       actNumber: 3,
       featured: true,
       techStack: ["LangGraph", "Django", "ChromaDB", "BM25", "Docker", "DigitalOcean"],
-      liveDemo: "https://www.readques.app",
       description: [
         "I built a full-stack platform that curates daily English news to help users improve reading comprehension while staying updated with global events.",
         "Combined hybrid search (ChromaDB semantic vector search + BM25 lexical search) with automated daily ingestion, article simplification, and dynamic quiz generation using LangGraph multi-agent workflows.",

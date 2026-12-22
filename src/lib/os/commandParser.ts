@@ -41,7 +41,8 @@ export function parseCommand(commandStr: string, cwd: string[], rootFS?: FileNod
     case 'help':
       return {
         output: `Available commands:
-  motive    - Open Motive OS: Projects, Mission & Vision
+  motive    - Open Motive OS: Introduction & Career Direction
+  projects  - Open Projects Showcase
   blog      - Open Blog Reader & Personal Reflections
   about     - Show brief introduction
   contact   - Show contact channels & links
@@ -109,11 +110,17 @@ export function parseCommand(commandStr: string, cwd: string[], rootFS?: FileNod
     }
 
     case 'motive':
-    case 'portfolio':
-    case 'projects': {
+    case 'portfolio': {
       return {
         output: 'Launching Motive OS App...',
         openSplit: 'motive'
+      };
+    }
+
+    case 'projects': {
+      return {
+        output: 'Launching Projects Showcase...',
+        openSplit: 'projects'
       };
     }
 

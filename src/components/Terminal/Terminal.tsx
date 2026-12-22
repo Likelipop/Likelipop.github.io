@@ -7,11 +7,12 @@ import { WindowSplitter } from './WindowSplitter';
 import { parseCommand } from '@/lib/os/commandParser';
 import SnakeGame from '@/components/Games/Snake';
 import { MotiveApp } from '@/components/Apps/Motive';
+import { ProjectsApp } from '@/components/Apps/Projects';
 import { BlogApp } from '@/components/Apps/BlogApp';
 import { MrDino } from './MrDino';
 import { PrincessWidget } from './PrincessWidget';
 import { EchoesOfBloomGame } from '@/components/EchoesOfBloom/EchoesOfBloomGame';
-import { BookOpen, ExternalLink, Github, Linkedin, Mail, Play, Sparkles } from 'lucide-react';
+import { ExternalLink, Github, Linkedin, Mail, Play, Sparkles } from 'lucide-react';
 
 import { FileNode, getNodeAtPath } from '@/lib/os/fileSystem';
 
@@ -118,7 +119,9 @@ export function Terminal({ initialVFS }: TerminalProps) {
     if (result.openSplit) {
       let title = result.openSplit;
       if (title === 'motive') {
-        title = 'Motive OS // Projects & Vision';
+        title = 'Motive OS // Introduction';
+      } else if (title === 'projects') {
+        title = 'Projects // Engineering Showcase';
       } else if (title === 'blog') {
         title = 'Blog // Stories & Reflections';
       } else if (title.startsWith('blog:vault')) {
@@ -155,6 +158,10 @@ export function Terminal({ initialVFS }: TerminalProps) {
 
     if (activeSplit.id === 'motive') {
       return <MotiveApp />;
+    }
+
+    if (activeSplit.id === 'projects') {
+      return <ProjectsApp />;
     }
 
     if (activeSplit.id === 'snake') {
@@ -209,7 +216,7 @@ export function Terminal({ initialVFS }: TerminalProps) {
           </div>
           <div>
             <span className="text-terminal-amber font-bold">[ EDUCATION ]</span>{' '}
-            <span className="text-gray-200">University of Science, VNU-HCM (GPA: 3.51/4.0)</span>
+            <span className="text-gray-200">University of Science, VNU-HCM (GPA: 8.13/10)</span>
           </div>
         </div>
 
@@ -247,16 +254,6 @@ export function Terminal({ initialVFS }: TerminalProps) {
             <span>verylikelipop@gmail.com</span>
           </a>
 
-          <a
-            href="https://www.readques.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 text-terminal-amber hover:underline transition-colors font-bold"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-terminal-green" />
-            <span>www.readques.app</span>
-            <ExternalLink className="w-2.5 h-2.5" />
-          </a>
         </div>
 
         {/* Quick Launch Buttons for Recruiters & Guests */}
@@ -268,15 +265,15 @@ export function Terminal({ initialVFS }: TerminalProps) {
             className="px-2.5 py-0.5 bg-terminal-green text-black font-bold hover:bg-terminal-amber transition-colors flex items-center gap-1"
           >
             <Sparkles className="w-3 h-3" />
-            motive (CV & Projects)
+            motive
           </button>
 
           <button
-            onClick={() => handleCommand('blog')}
+            onClick={() => handleCommand('projects')}
             className="px-2.5 py-0.5 bg-black text-terminal-amber border border-terminal-amber/60 hover:bg-terminal-amber hover:text-black font-bold transition-colors flex items-center gap-1"
           >
-            <BookOpen className="w-3 h-3" />
-            blog
+            <Sparkles className="w-3 h-3" />
+            projects
           </button>
 
           <button
@@ -293,20 +290,6 @@ export function Terminal({ initialVFS }: TerminalProps) {
           >
             <Sparkles className="w-2.5 h-2.5" />
             play bloom
-          </button>
-
-          <button
-            onClick={() => handleCommand('about')}
-            className="px-2 py-0.5 bg-black text-terminal-green border border-terminal-green/50 hover:border-terminal-amber hover:text-terminal-amber transition-colors"
-          >
-            about
-          </button>
-
-          <button
-            onClick={() => handleCommand('contact')}
-            className="px-2 py-0.5 bg-black text-emerald-300 border border-terminal-green/40 hover:border-terminal-amber hover:text-terminal-amber transition-colors"
-          >
-            contact
           </button>
 
           <button

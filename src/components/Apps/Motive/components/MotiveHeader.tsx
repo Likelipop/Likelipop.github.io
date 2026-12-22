@@ -18,7 +18,7 @@ export function MotiveHeader() {
       <div className="flex flex-wrap items-center justify-between text-xs text-terminal-amber mt-2 border-t border-terminal-green/30 pt-2 gap-2">
         <span className="font-bold flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5 text-terminal-green animate-pulse" />
-          TRAN TIEN DAT // DATA SCIENCE & AI
+          TRAN TIEN DAT // MACHINE LEARNING ENGINEER
         </span>
         <span className="text-emerald-400 text-[11px]">
           [ HCM CITY, VIETNAM • (+84) 343 959 856 ]

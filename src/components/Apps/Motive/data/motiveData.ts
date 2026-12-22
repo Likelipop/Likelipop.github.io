@@ -1,4 +1,4 @@
-import { Project, SkillGroup } from '../types';
+import { Project } from '../types';
 
 export const PROJECTS: Project[] = [
   {
@@ -8,7 +8,6 @@ export const PROJECTS: Project[] = [
     status: 'LIVE PRODUCT',
     description: 'An AI-powered news platform that empowers users to advance their reading comprehension while keeping up with daily news. Incorporates automated ETL pipelines, hybrid search (BM25 + vector search), and multi-agent assistance features.',
     stack: ['LangGraph', 'Django', 'ChromaDB', 'MongoDB', 'BM25', 'Docker', 'Gunicorn', 'Nginx', 'DigitalOcean'],
-    liveUrl: 'https://www.readques.app',
     githubUrl: 'https://github.com/Likelipop',
     bulletPoints: [
       'Built automated ETL pipeline to ingest news from APIs, clean and transform unstructured text, and store in MongoDB and ChromaDB.',
@@ -71,69 +70,6 @@ export const PROJECTS: Project[] = [
     bulletPoints: [
       'Constructed a relational data pipeline from the Olist Brazilian E-Commerce dataset spanning customers, orders, products, and payments.',
       'Developed optimized SQL workflows for data integration, aggregation querying, and e-commerce analytics.'
-    ]
-  }
-];
-
-export const SKILL_GROUPS: SkillGroup[] = [
-  {
-    title: 'Programming Languages',
-    items: [
-      { name: 'Python', tier: 'proficient' },
-      { name: 'C++', tier: 'proficient' },
-      { name: 'SQL (PostgreSQL)', tier: 'proficient' },
-      { name: 'Bash', tier: 'competent' },
-      { name: 'PHP', tier: 'competent' },
-      { name: 'Java', tier: 'competent' },
-      { name: 'R', tier: 'competent' }
-    ]
-  },
-  {
-    title: 'AI, LLM & Machine Learning',
-    items: [
-      { name: 'Prompt Engineering', tier: 'proficient' },
-      { name: 'LangChain', tier: 'competent' },
-      { name: 'PyTorch', tier: 'competent' },
-      { name: 'LangGraph', tier: 'foundational' },
-      { name: 'HuggingFace', tier: 'foundational' },
-      { name: 'scikit-learn', tier: 'foundational' },
-      { name: 'LoRA (PEFT)', tier: 'foundational' },
-      { name: 'Azure AI Foundry', tier: 'foundational' },
-      { name: 'TensorFlow', tier: 'foundational' }
-    ]
-  },
-  {
-    title: 'Data Infrastructure (Supporting AI/ML)',
-    items: [
-      { name: 'PostgreSQL', tier: 'proficient' },
-      { name: 'MongoDB', tier: 'proficient' },
-      { name: 'Pandas', tier: 'proficient' },
-      { name: 'Dagster', tier: 'proficient' },
-      { name: 'Databricks', tier: 'competent' },
-      { name: 'PySpark', tier: 'foundational' },
-      { name: 'ETL/ELT', tier: 'foundational' },
-      { name: 'ChromaDB', tier: 'foundational' },
-      { name: 'Minio', tier: 'foundational' },
-      { name: 'Metabase', tier: 'foundational' }
-    ]
-  },
-  {
-    title: 'Backend, MLOps & Tools',
-    items: [
-      { name: 'Docker', tier: 'proficient' },
-      { name: 'Git/GitHub', tier: 'competent' },
-      { name: 'Streamlit', tier: 'competent' },
-      { name: 'Django', tier: 'competent' },
-      { name: 'Linux/Ubuntu', tier: 'competent' },
-      { name: 'FastAPI', tier: 'foundational' },
-      { name: 'Post-Training Quantization', tier: 'foundational' }
-    ]
-  },
-  {
-    title: 'Languages & Certification',
-    items: [
-      { name: 'English (IELTS Academic: 6.5)', tier: 'certification' },
-      { name: 'Vietnamese (Native)', tier: 'certification' }
     ]
   }
 ];
